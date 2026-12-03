@@ -7,7 +7,7 @@
 (function () {
   "use strict";
 
-  var UPDATED = new Date("2026-12-02T21:50:00+09:00");
+  var UPDATED = new Date("2026-12-03T19:30:00+09:00");
   var STALE_AFTER_DAYS = 3;
 
   function toDate(s) {
