@@ -7,7 +7,7 @@
 (function () {
   "use strict";
 
-  var UPDATED = new Date("2026-12-07T19:15:00+09:00");
+  var UPDATED = new Date("2026-12-14T19:00:00+09:00");
   var STALE_AFTER_DAYS = 3;
 
   function toDate(s) {
@@ -33,7 +33,14 @@
   function updateStaleBanner() {
     var el = document.getElementById("staleBanner");
     if (!el) return;
-    var days = Math.floor((Date.now() - UPDATED.getTime()) / 86400000);
+    /* ページ本文に書かれた確認日時を優先する（過去版の記事でも正しく数える） */
+    var base = UPDATED;
+    var m = (el.textContent || "").match(/(\d{4})年(\d{1,2})月(\d{1,2})日\s*(\d{1,2}):(\d{2})/);
+    if (m) {
+      var parsed = new Date(+m[1], +m[2] - 1, +m[3], +m[4], +m[5]);
+      if (!isNaN(parsed.getTime())) base = parsed;
+    }
+    var days = Math.floor((Date.now() - base.getTime()) / 86400000);
     if (days >= STALE_AFTER_DAYS) {
       var span = el.querySelector("[data-stale-days]");
       if (span) span.textContent = days + "日";
