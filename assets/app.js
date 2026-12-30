@@ -24,7 +24,10 @@
       if (!end) return;
       var days = jstDay(end) - today;
       if (days < 0) el.textContent = "掲載時の期限を過ぎています";
-      else if (days === 0) el.textContent = "本日23:59まで";
+      else if (days === 0) {
+        var tm = (el.getAttribute("data-countdown") || "").match(/T(\d{2}):(\d{2})/);
+        el.textContent = (tm && (tm[1] + ":" + tm[2]) !== "23:59") ? "本日" + tm[1] + ":" + tm[2] + "まで" : "本日23:59まで";
+      }
       else el.textContent = "あと" + days + "日";
     });
   }
